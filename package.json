@@ -22,8 +22,8 @@
   },
   "dependencies": {
     "@aws-cdk/aws-lambda-python-alpha": "^2.278.0-alpha",
-    "@fallobst22/cdk-cross-account-route53": "^0.0.140",
-    "@trautonen/cdk-dns-validated-certificate": "0.1.77",
+    "@fallobst22/cdk-cross-account-route53": "^0.0.141",
+    "@trautonen/cdk-dns-validated-certificate": "0.1.78",
     "aws-cdk-lib": "2.278.0",
     "constructs": "10.8.1",
     "source-map-support": "0.5.21"
