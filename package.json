@@ -5,8 +5,8 @@
     "aws-utils": "bin/aws-utils.js"
   },
   "scripts": {
-    "build": "tsc",
-    "watch": "tsc -w",
+    "build": "node node_modules/typescript-native/bin/tsc",
+    "watch": "npm run build -- -w",
     "test": "jest",
     "cdk": "cdk"
   },
@@ -18,7 +18,8 @@
     "jest": "30.5.2",
     "ts-jest": "29.4.15",
     "ts-node": "10.9.2",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "typescript-native": "npm:typescript@7.0.2"
   },
   "dependencies": {
     "@aws-cdk/aws-lambda-python-alpha": "^2.278.0-alpha",
