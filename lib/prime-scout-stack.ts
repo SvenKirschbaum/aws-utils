@@ -79,7 +79,18 @@ export class PrimeScoutStack extends cdk.Stack {
             memorySize: 1769,
             depsLockFilePath: 'lambda/prime-scout/package-lock.json',
             bundling: {
-                nodeModules: ['jsdom'],
+                // Bundle jsdom's ESM dependencies for Lambda's CommonJS handler.
+                // jsdom resolves the XHR worker by filename, so bundle it separately.
+                esbuildArgs: {'--external:./xhr-sync-worker.js': true},
+                commandHooks: {
+                    beforeBundling: () => [],
+                    beforeInstall: () => [],
+                    afterBundling: (inputDir, outputDir) => [
+                        `cd "${inputDir}" && npx --no-install esbuild --bundle --platform=node --target=node24 ` +
+                        '--external:./xhr-sync-worker.js node_modules/jsdom/lib/jsdom/living/xhr/xhr-sync-worker.js ' +
+                        `--outfile="${outputDir}/xhr-sync-worker.js"`,
+                    ],
+                },
             }
         });
 
