@@ -1,11 +1,14 @@
 import {CfnResource, Duration, RemovalPolicy, Stack, StackProps} from "aws-cdk-lib";
 import {Construct} from "constructs";
 import {
+    AaaaRecord,
+    ARecord,
     CaaAmazonRecord,
     CfnDNSSEC,
     CfnKeySigningKey,
     IPublicHostedZone,
     PublicHostedZone,
+    RecordTarget,
     RecordType,
     SrvRecord,
     TxtRecord,
@@ -171,6 +174,20 @@ export class DNSStack extends Stack {
             zone,
             host: 'gw-03-nue-nc',
             name: 'ext-gw'
+        });
+
+        new ARecord(zone, 'ExtGWIPv4', {
+            zone,
+            ttl: DEFAULT_TTL,
+            recordName: 'ext-gw-v4',
+            target: RecordTarget.fromIpAddresses(HOSTS['gw-03-nue-nc'].V4)
+        });
+
+        new AaaaRecord(zone, 'ExtGWIPv6', {
+            zone,
+            ttl: DEFAULT_TTL,
+            recordName: 'ext-gw-v6',
+            target: RecordTarget.fromIpAddresses(HOSTS['gw-03-nue-nc'].V6)
         });
 
         new HostRecord(zone, 'FluxWebhookHome', {
