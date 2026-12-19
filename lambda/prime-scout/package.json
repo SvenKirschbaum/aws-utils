@@ -16,7 +16,7 @@
     "jsdom": "^31.0.0"
   },
   "devDependencies": {
-    "@types/aws-lambda": "8.10.164",
+    "@types/aws-lambda": "8.10.165",
     "@types/http-errors": "2.0.5",
     "typescript": "7.0.2",
     "@types/luxon": "3.7.6",
