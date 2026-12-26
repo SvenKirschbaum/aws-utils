@@ -19,7 +19,7 @@
     "ts-jest": "29.4.15",
     "ts-node": "10.9.2",
     "typescript": "6.0.3",
-    "typescript-native": "npm:typescript@7.0.2"
+    "typescript-native": "npm:typescript@7.1.2"
   },
   "dependencies": {
     "@aws-cdk/aws-lambda-python-alpha": "^2.279.0-alpha",
