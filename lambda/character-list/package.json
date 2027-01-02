@@ -4,9 +4,9 @@
   "dependencies": {
     "@aws-lambda-powertools/logger": "2.38.0",
     "@aws-lambda-powertools/tracer": "2.38.0",
-    "@aws-sdk/client-dynamodb": "3.1197.0",
-    "@aws-sdk/client-kms": "3.1197.0",
-    "@aws-sdk/client-secrets-manager": "3.1197.0",
+    "@aws-sdk/client-dynamodb": "3.1199.0",
+    "@aws-sdk/client-kms": "3.1199.0",
+    "@aws-sdk/client-secrets-manager": "3.1199.0",
     "@aws-sdk/util-dynamodb": "3.996.11",
     "@middy/core": "7.9.2",
     "@middy/http-header-normalizer": "7.9.2",
